@@ -94,7 +94,7 @@
   // ---------- sections ----------
   function renderTop(first) {
     document.documentElement.lang = lang; document.documentElement.dir = L.dir(lang);
-    $('brand').textContent = C.name;
+    var cut = C.name.indexOf(' '); clear($('brand')).append(C.name.slice(0, cut), h('span', { class: 'brand-rest' }, C.name.slice(cut)));
     var hl = $('headline'); hl.textContent = ''; hl.append(t('heroA') + ' ', h('em', null, t('heroB')));
     $('eyebrow').textContent = t('eyebrow'); var fl = $('fields'), names = t('fields'); fl.lang = lang; fl.dir = L.dir(lang); fl.textContent = '';
     fl.append(h('span', { class: 'glitch', 'data-text': names[0] }, names[0]), ' · ' + names.slice(1).join(' · ')); var tl = $('tagline'), most = t('most'), cyber = t('cyber'); tl.textContent = '';
@@ -117,6 +117,12 @@
     // the words that matter are picked out inside the sentence
     p(C.about).split(new RegExp('(' + keys.join('|') + ')')).forEach(function (bit) { if (bit) lead.append(keys.indexOf(bit) < 0 ? bit : h('strong', null, bit)); });
     function chips(list) { return h('div', { class: 'chips' }, list.map(function (k) { return h('span', { class: 'chip warm' }, k); })); }
+    // phones fold the long list behind this button; wider screens never show it
+    var more = h('button', { type: 'button', class: 'skills-more', 'aria-expanded': 'false', onclick: function () {
+      var on = more.closest('.skills-card').classList.toggle('open');
+      more.setAttribute('aria-expanded', String(on)); more.textContent = t(on ? 'fewSkills' : 'allSkills');
+      if (UI.upd) UI.upd();
+    } }, t('allSkills'));
     s.append(title(t('aboutH')), lead,
       h('div', { class: 'about-grid two' },
         h('div', { class: 'glass' }, h('h3', null, t('education')), h('p', null, p(C.education))),
@@ -124,7 +130,7 @@
           var m = item.match(/^(.*?) \((.*)\)$/) || [item, item, ''];
           return h('div', { class: 'lang-tile' }, h('b', null, m[1]), h('small', null, m[2]));
         })))),
-      h('div', { class: 'glass skills-card' }, h('h3', null, t('skillsPlain')),
+      h('div', { class: 'glass skills-card' }, h('h3', null, t('skillsPlain')), more,
         C.aboutGroups.map(function (g, i) { return h('div', { class: 'block ' + (i === C.aboutGroups.length - 1 ? 'also' : 'tech') }, h('h4', null, p(g.name)), chips(g.skills.map(p))); })));
   }
   var cons = null;
@@ -156,16 +162,24 @@
     }));
     var svg = svgEl('svg', 'wires'); svg.setAttribute('aria-hidden', 'true');
     var beams = svgEl('g'); svg.appendChild(beams);
-    var sky = h('div', { class: 'sky' }, svg, zones.slice(0, 2), rail, zones.slice(2));
+    var sky = h('div', { class: 'sky', 'data-tab': '0' }, svg, zones.slice(0, 2), rail, zones.slice(2));
+    // phones show one group at a time; wider screens never show these
+    var tabs = ['tabSec', 'tabCode', 'tabAi'].map(function (k, i) {
+      return h('button', { type: 'button', class: 'fk', 'aria-pressed': String(i === 0), onclick: function () { showGroup(i); clearAll(); } }, t(k));
+    });
     var status = h('p', { class: 'status', role: 'status' });
     var surprise = h('button', { type: 'button', class: 'fk surprise', onclick: surpriseMe }, t('surprise'));
     var reset = h('button', { type: 'button', class: 'fk reset', onclick: clearAll }, t('clearAll'));
-    s.append(title(t('skillsH')), h('p', { class: 'muted' }, t('skillsHint')), h('div', { class: 'map-bar' }, h('div', { class: 'row' }, surprise, reset), status), sky);
-    cons = { map: sky, svg: svg, beams: beams, nodes: nodes, hubs: hubs, status: status, reset: reset };
+    s.append(title(t('skillsH')), h('p', { class: 'muted' }, t('skillsHint')), h('div', { class: 'map-bar' }, h('div', { class: 'row' }, surprise, reset), status), h('div', { class: 'sk-tabs' }, tabs), sky);
+    cons = { map: sky, tabs: tabs, svg: svg, beams: beams, nodes: nodes, hubs: hubs, status: status, reset: reset };
     paintSel();
     if (window.ResizeObserver) { if (wireWatch) wireWatch.disconnect(); wireWatch = new ResizeObserver(drawWires); wireWatch.observe(sky); }
   }
   var wireWatch = null;
+  function showGroup(i) {
+    cons.map.setAttribute('data-tab', String(i));
+    cons.tabs.forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === i)); });
+  }
   // positions come from layout offsets, so floating stars do not drag the line ends about
   function drawWires() {
     if (!cons || !cons.map.offsetWidth) return;
@@ -202,6 +216,7 @@
     Object.keys(cons.nodes).forEach(function (k) { cons.nodes[k].el.setAttribute('aria-pressed', String(sels.indexOf(k) >= 0)); });
     boardItems().forEach(function (pr) { var on = ids.indexOf(pr.id) >= 0; cons.hubs[pr.id].classList.toggle('hit', on); cons.hubs[pr.id].classList.toggle('dim', !!sels.length && !on); });
     cons.map.classList.toggle('picked', !!sels.length);
+    if (sels.length) showGroup(cons.nodes[sels[0]].group);
     cons.reset.hidden = !sels.length;
     cons.status.textContent = !sels.length ? '' : ids.length ? t('skillsUsed', { s: sels.map(function (k) { return cons.nodes[k].label; }).join(' + '), p: ids.map(function (id) { return p((id === C.courses.id ? C.courses : byId(id)).short); }).join(', ') }) : t('skillsNone');
     drawWires();

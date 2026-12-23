@@ -119,7 +119,7 @@ window.CONTENT = {
   contact: {
     emailParts: ['ghathanfar.contact', 'gmail', 'com'],
     linkedin: 'https://www.linkedin.com/in/ghathanfar-qasim-345b24379/',
-    github: 'https://github.com/Ghathanf4r', // Sentinel's repository is private, so it is not linked
+    github: 'https://github.com/Ghathanfar', // Sentinel's repository is private, so it is not linked
   },
   cards: [
     { id: 1, channel: { en: 'Text message', ar: 'رسالة نصية' }, from: 'ParcelGo',
@@ -189,7 +189,7 @@ window.STR = {
     hint: 'The statue is watching.',
     skillsPlain: 'Skills', techH: 'Technical', knowH: 'Also', most: 'most', cyber: 'Cybersecurity', eyebrow: 'Break it before they do.\nThen make it unbreakable.', fields: ['Cybersecurity', 'Automation', 'AI'], tagline: 'I build tools that find security holes and take over repetitive work.', saved: 'Saved', savedH: 'Saved projects', savedEmpty: 'Nothing saved yet. Swipe a project card to the right, or drag it onto the Saved tab.',
     save: 'Save', unsave: 'Remove from saved', dismiss: 'Dismiss', restore: 'Bring back dismissed ({n})', prev: 'Previous project', nextP: 'Next project',
-    dragHint: 'Pick a project below. Tap the star to save it.', tlHint: 'Tap any card to see what I did there.', showD: 'Show details', hideD: 'Hide', allH: 'All', workH: 'Work', watchSound: 'Watch with sound', readMore: 'Read more', projectsH: 'Projects',
+    dragHint: 'Pick a project below. Tap the star to save it.', tlHint: 'Tap any card to see what I did there.', showD: 'Show details', hideD: 'Hide', allSkills: 'Show all skills', tabSec: 'Security', tabCode: 'Code', tabAi: 'AI', fewSkills: 'Hide skills', allH: 'All', workH: 'Work', watchSound: 'Watch with sound', readMore: 'Read more', projectsH: 'Projects',
     savedToast: 'Saved to your drawer.', removedToast: 'Removed from saved.', dismissedToast: 'Dismissed. You can bring it back below.',
     stat_tests: 'automated tests in Sentinel (about)', stat_bench: 'known issues found, no false alarms', stat_months: 'month internship at NDC', stat_projects: 'projects here',
     empty: 'Empty', moving: 'Moving', night: 'Night', day: 'Day', neon: 'Neon', modeH: 'Page look', secHome: 'Home', secTrail: 'Sections you have visited', otherLang: 'العربية',
@@ -212,7 +212,7 @@ window.STR = {
     hint: 'التمثال يراقب.',
     skillsPlain: 'المهارات', techH: 'تقنية', knowH: 'وأيضاً', most: 'أكثر', cyber: 'الأمن السيبراني', eyebrow: 'لا يُوجَد نظام آمِن.', fields: ['الأمن السيبراني', 'الأتمتة', 'الذكاء الاصطناعي'], tagline: 'أبني أدوات تكشف الثغرات الأمنية وتنجز الأعمال المتكررة.', saved: 'المحفوظات', savedH: 'المشاريع المحفوظة', savedEmpty: 'لا شيء محفوظ بعد. اسحب بطاقة مشروع إلى اليمين، أو أسقطها على لسان المحفوظات.',
     save: 'حفظ', unsave: 'إزالة من المحفوظات', dismiss: 'تجاهل', restore: 'إعادة المتجاهَل ({n})', prev: 'المشروع السابق', nextP: 'المشروع التالي',
-    dragHint: 'اختر مشروعًا من الأسفل. اضغط على النجمة لحفظه.', tlHint: 'اضغط على أي بطاقة لترى ما قمت به.', showD: 'عرض التفاصيل', hideD: 'إخفاء', allH: 'الكل', workH: 'العمل', watchSound: 'شاهد بالصوت', readMore: 'اقرأ المزيد', projectsH: 'المشاريع',
+    dragHint: 'اختر مشروعًا من الأسفل. اضغط على النجمة لحفظه.', tlHint: 'اضغط على أي بطاقة لترى ما قمت به.', showD: 'عرض التفاصيل', hideD: 'إخفاء', allSkills: 'كل المهارات', tabSec: 'الأمن', tabCode: 'البرمجة', tabAi: 'الذكاء الاصطناعي', fewSkills: 'إخفاء المهارات', allH: 'الكل', workH: 'العمل', watchSound: 'شاهد بالصوت', readMore: 'اقرأ المزيد', projectsH: 'المشاريع',
     savedToast: 'تم الحفظ في الدرج.', removedToast: 'تمت الإزالة من المحفوظات.', dismissedToast: 'تم التجاهل. يمكنك إعادتها بالأسفل.',
     stat_tests: 'اختبار آلي في Sentinel (تقريبًا)', stat_bench: 'مشكلة معروفة اكتُشفت، دون إنذار كاذب', stat_months: 'شهران تدريب في NDC', stat_projects: 'مشاريع هنا',
     empty: 'فارغة', moving: 'حركة', night: 'ليل', day: 'نهار', neon: 'نيون', modeH: 'مظهر الصفحة', secHome: 'الرئيسية', secTrail: 'الأقسام التي زرتها', otherLang: 'English',

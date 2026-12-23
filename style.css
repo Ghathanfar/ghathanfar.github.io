@@ -1170,3 +1170,101 @@ body{font-family:var(--font)}
 .top{direction:ltr}
 .top button,.top .chip,#brand{unicode-bidi:plaintext}
 :root[dir=rtl] .top-prog{transform-origin:left center}
+/* mode switch: the highlight is placed from a 3px edge, so the switch keeps that padding on every screen */
+.top .modes#theme{padding:3px!important}
+
+/* phones: less scrolling. The About skills list folds, experience rows and contact cards get slimmer */
+#about .skills-more{display:none}
+@media (max-width:640px){
+  #about .skills-more{display:inline-flex;margin-top:.6rem}
+  #about .skills-card:not(.open) .block{display:none}
+  #experience .tl>li{padding-bottom:.55rem}
+  #experience#experience .tl-head{gap:.7rem;padding:.55rem .7rem}
+  #experience .tl-ic{width:36px;height:36px;border-radius:10px}
+  #experience .tl-ic svg{width:20px;height:20px}
+  #experience .tl-head:not([aria-expanded=true]) .peek{display:none}
+  #experience .tl-txt strong{font-size:.98rem}
+  #experience .tl-txt span{font-size:.8rem}
+  #experience .tl-plus{padding:.25rem .45rem}
+  #contact .say-cards{gap:.55rem;margin:1rem 0}
+  #contact#contact .say-cards .say-card{display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;row-gap:0;justify-items:start;align-items:center;text-align:start;padding:.7rem 2.4rem .7rem .8rem}
+  #contact .say-ic{grid-row:span 2;width:40px;height:40px;border-radius:12px}
+  #contact .say-ic svg{width:22px;height:22px}
+  :root[dir=rtl] #contact#contact .say-cards .say-card{padding:.7rem .8rem .7rem 2.4rem}
+}
+
+/* phones: the top bar is one row. First name only; Saved stays on the side tab */
+#brand .brand-rest{display:inline}
+@media (max-width:640px){
+  .top.top{flex-wrap:nowrap;gap:.5rem}
+  .top .brand{flex:1 1 auto;min-width:0}
+  .top .controls.controls{flex:0 0 auto;flex-wrap:nowrap!important;justify-content:flex-end!important}
+  .top #saved-btn{display:none!important}
+  #brand .brand-rest{display:none}
+}
+
+/* phones: a compact skills map, smaller pills that sit several to a row */
+@media (max-width:640px){
+  #skills#skills .sky{gap:.7rem;padding:.7rem .4rem}
+  #skills#skills .sky .zone h3{margin:0 0 .75rem;font-size:.85rem}
+  #skills#skills .sky .nodes,#skills#skills .sky .hubs{gap:.35rem}
+  #skills#skills .sky .hubs{padding:0 0 .7rem;border-bottom:1px solid rgba(160,180,255,.25)}
+  #skills#skills .sky .star{min-height:34px;gap:.35rem;padding:.15rem .65rem .15rem .25rem;font-size:.76rem}
+  #skills#skills[dir] .sky .star,:root[dir=rtl] #skills#skills .sky .star{padding:.15rem .25rem .15rem .65rem}
+  #skills#skills .sky .star i{width:22px;height:22px;font-size:.68rem}
+  #skills#skills .sky .hub{min-height:30px;padding:.25rem .65rem;font-size:.74rem}
+  #skills .map-bar{margin-block:.5rem}
+}
+
+/* phones: a compact About section */
+@media (max-width:640px){
+  #about#about .about-lead{font-size:1rem;line-height:1.55;margin-block:.6rem}
+  #about#about .about-grid{gap:.55rem;margin-top:.6rem}
+  #about#about .glass{padding:.7rem .85rem}
+  #about#about h3{margin:0 0 .35rem;font-size:1rem}
+  #about#about .glass p{margin:0;font-size:.9rem;line-height:1.45}
+  #about#about .lang-tiles{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+  #about#about .lang-tile{padding:.35rem .4rem;min-height:0}
+  #about#about .lang-tile b{font-size:1rem}
+  #about#about .skills-card{margin-top:.55rem}
+  #about#about .skills-card:not(.open){display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  #about#about .skills-card:not(.open) h3{margin:0}
+  #about#about .skills-card:not(.open) .skills-more{margin-top:0}
+}
+
+/* phones: a compact Projects section */
+@media (max-width:640px){
+  #projects#projects>p.muted{font-size:.85rem;line-height:1.4;margin:.3rem 0}
+  #projects#projects .stage{gap:.6rem;margin-top:.5rem}
+  #projects#projects .info h3{font-size:1.25rem}
+  #projects#projects .info .save-star{width:36px;height:36px;min-height:36px;padding:0}
+  #projects#projects .info .line{font-size:.92rem;line-height:1.45;margin:.25rem 0 .4rem}
+  #projects#projects .info .facts{margin:0 0 .6rem;font-size:.82rem;line-height:1.35}
+  #projects#projects .info .facts li{margin:.2rem 0;padding-block:0}
+  #projects#projects .info .acts{flex-wrap:nowrap;gap:.4rem}
+  #projects#projects .info .acts button{min-height:38px;padding:.3rem .7rem;font-size:.76rem;white-space:nowrap}
+  #projects#projects .strip-row{gap:.4rem;padding:.6rem .1rem .2rem}
+  #projects#projects .pthumb{flex:0 0 5.6rem;gap:.2rem;padding:.25rem;min-height:0;font-size:.66rem}
+}
+
+/* phones: one skills group at a time, picked with three tabs; projects show under it once a skill is tapped */
+.sk-tabs{display:none}
+@media (max-width:640px){
+  #skills .sk-tabs{display:flex;gap:.35rem;margin:.5rem 0}
+  #skills#skills .sk-tabs button{flex:1;min-height:36px;padding:.3rem .2rem;font-size:.78rem}
+  #skills#skills .sk-tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:800}
+  #skills#skills .sky{grid-template-columns:minmax(0,1fr);gap:.6rem}
+  #skills#skills .sky .zone{display:none}
+  #skills#skills .sky[data-tab="0"] .zone.g0,#skills#skills .sky[data-tab="1"] .zone.g1,#skills#skills .sky[data-tab="2"] .zone.g2{display:block}
+  #skills#skills .sky .zone h3{display:none}
+  #skills#skills .sky .nodes{padding-top:.7rem}
+  #skills#skills .sky .hubs{display:none}
+  #skills#skills .sky.picked .hubs{display:flex;order:2;padding:.6rem 0 0;border-bottom:0;border-top:1px solid rgba(160,180,255,.25)}
+  #skills#skills .sky .hub.dim{display:none}
+  #skills#skills .sky .hub.hit{scale:1}
+}
+/* phones keep the wires: leave them room to run from the skill down to its projects */
+@media (max-width:640px){
+  #skills#skills .sky .wires{display:block}
+  #skills#skills .sky.picked .hubs{padding-top:3.2rem;border-top:0}
+}
